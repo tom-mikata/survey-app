@@ -155,7 +155,14 @@ export function StepSymptoms({
               <button
                 type="button"
                 aria-pressed={form.primaryCondition === "no_work_impact"}
-                onClick={() => onChange({ primaryCondition: "no_work_impact" })}
+                onClick={() => onChange({
+                  primaryCondition: "no_work_impact",
+                  // 問8〜11は表示されないため回答済みの値を初期値に戻す
+                  symptomDaysPast30: INITIAL_FORM.symptomDaysPast30,
+                  absenteeDaysPastYear: INITIAL_FORM.absenteeDaysPastYear,
+                  workQuantity: INITIAL_FORM.workQuantity,
+                  workQuality: INITIAL_FORM.workQuality,
+                })}
                 className={`rounded-xl border px-4 py-3 text-sm text-left font-medium leading-snug transition-colors ${
                   form.primaryCondition === "no_work_impact"
                     ? "border-sky-500 bg-sky-50 text-sky-900"
