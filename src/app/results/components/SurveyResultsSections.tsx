@@ -226,6 +226,7 @@ const CONDITION_LABELS: Record<string, string> = {
   neck_shoulder: "首・肩こり", headache: "頭痛", dental: "歯の不調",
   mental: "心の不調", sleep: "睡眠の不調", fatigue: "全身のだるさ・疲労感",
   eye: "目の不調", womens_health: "女性特有の健康課題", other: "その他",
+  no_work_impact: "仕事への影響はない",
 };
 const TREATMENT_LABELS: Record<string, string> = { hospital: "病院・クリニック", massage: "整骨院・鍼灸・マッサージ", other: "その他" };
 const DAILY_ITEM_LABELS: Record<string, string> = { patch: "湿布", medicine: "飲み薬", ointment: "塗り薬", support: "コルセット・サポーター", supplement: "サプリメント", other: "その他" };

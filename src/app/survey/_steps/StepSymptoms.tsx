@@ -8,10 +8,9 @@ import { INITIAL_FORM, type StepProps } from "../_types";
  * 問6: この1か月の体の不調（複数選択・16選択肢）    → form.symptomConditions[]
  *       「不調はない」を選んだ場合は他の選択肢を選べないようにする（排他制御）
  *       「その他の不調」を選んだ場合は自由記述欄を表示  → form.symptomConditionsOther
- * 問7: 最も仕事に影響している不調（問6の回答から1つ）→ form.primaryCondition
+ * 問7: 最も仕事に影響している不調（問6の回答 ＋「仕事への影響はない」から1つ）→ form.primaryCondition
  *       表示条件: 問6で「不調はない」以外を選んだ場合のみ
- *       問6で症状を1つだけ選んだ場合はその症状を自動的に primaryCondition に設定し、
- *       問7自体は表示しない（藤田さん確認済み仕様、2026-08-19）
+ *       「仕事への影響はない」を常に末尾に表示するため、症状1つでもQ7を表示する（#95）
  *
  * 問6の16選択肢（設問設計書 v1.1）は qqConditions として渡される。
  * DB上の選択肢ID は qq_conditions テーブルで管理（"none" が「不調はない」に相当）。
@@ -45,9 +44,9 @@ export function StepSymptoms({
     });
   }, [form.gender]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // 症状が1つだけの場合はそれを問7の回答として自動選択し、問7自体は表示しない
+  // 「仕事への影響はない」を加えて常に2択以上になるため、症状が1つでもQ7を表示する
   const showPrimaryCondition =
-    form.symptomConditions.length > 1 && !hasNoCondition;
+    form.symptomConditions.length >= 1 && !hasNoCondition;
 
   const canNext = useMemo(() => {
     if (form.symptomConditions.length === 0) return false;
@@ -77,7 +76,7 @@ export function StepSymptoms({
     // ただし症状が1つだけに絞られた場合は、それを自動的に問7の回答にする
     onChange({
       symptomConditions: next,
-      primaryCondition: next.length === 1 ? next[0] : "",
+      primaryCondition: "",
       // 「その他の不調」を外したら自由記述も破棄する
       symptomConditionsOther: next.includes("other") ? form.symptomConditionsOther : "",
     });
@@ -153,6 +152,18 @@ export function StepSymptoms({
                     {c.label}
                   </button>
                 ))}
+              <button
+                type="button"
+                aria-pressed={form.primaryCondition === "no_work_impact"}
+                onClick={() => onChange({ primaryCondition: "no_work_impact" })}
+                className={`rounded-xl border px-4 py-3 text-sm text-left font-medium leading-snug transition-colors ${
+                  form.primaryCondition === "no_work_impact"
+                    ? "border-sky-500 bg-sky-50 text-sky-900"
+                    : "border-slate-200 hover:bg-slate-50"
+                }`}
+              >
+                仕事への影響はない
+              </button>
             </div>
           </div>
         )}
