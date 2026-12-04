@@ -16,9 +16,10 @@ const EMPLOYMENT_TYPE_LABEL: Record<string, string> = {
   other: "その他",
 };
 
-const CONDITION_LABEL: Record<string, string> = Object.fromEntries(
-  QQ_CONDITIONS.map((c) => [c.id, c.label]),
-);
+const CONDITION_LABEL: Record<string, string> = {
+  ...Object.fromEntries(QQ_CONDITIONS.map((c) => [c.id, c.label])),
+  no_work_impact: "仕事への影響はない",
+};
 
 const TREATMENT_PLACE_LABEL: Record<string, string> = {
   hospital: "病院・クリニック",

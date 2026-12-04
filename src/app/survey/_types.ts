@@ -130,8 +130,11 @@ export function buildScreenList(form: FormState, modules: ClientModules): Screen
     form.symptomConditions.length > 0 &&
     !form.symptomConditions.includes("none");
 
+  // 問7で「仕事への影響はない」を選んだ場合は問8〜11をスキップ
+  const showQq = hasSymptoms && form.primaryCondition !== "no_work_impact";
+
   const screens: ScreenId[] = ["basic_info", "symptoms"];
-  if (hasSymptoms) screens.push("qq");
+  if (showQq) screens.push("qq");
   screens.push("pain_care", "consultation");
   if (modules.mentalHealth) screens.push("mental_health");
   if (modules.companySupport) screens.push("company_support");
